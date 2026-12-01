@@ -17,8 +17,8 @@ def cambio_stato(msg):
 
 # 1. Creazione dell'istanza della classe
 gestore = Connessionemqtt(
-    ssid="TIM-28817030",
-    password="tdQstCGHtQyezTDkz5NY5uHA",
+    ssid="test",
+    password="12345678",
     mqtt_broker="192.168.137.111",
     client_id="Esp32_mittente",
     topic=b"iot37/corso/controllo_dht",

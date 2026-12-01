@@ -25,7 +25,7 @@ class SensoreFumo:
         
         self.soglia = soglia
 
-    def _leggi_media(self, campioni=10):
+    def leggi_media(self, campioni=10):
         totale = 0
         for _ in range(campioni):
             totale += self.adc.read()
