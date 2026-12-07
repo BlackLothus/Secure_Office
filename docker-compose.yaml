@@ -1,4 +1,3 @@
-
 services:
   mqtt:
     image: eclipse-mosquitto:latest
@@ -40,7 +39,27 @@ services:
       - DOCKER_INFLUXDB_INIT_ORG=my-org
       - DOCKER_INFLUXDB_INIT_BUCKET=my-bucket
 
+  openhab:
+    image: openhab/openhab:latest
+    container_name: openhab
+    restart: unless-stopped
+    ports:
+      - "8080:8080" # Interfaccia HTTP standard
+      - "8443:8443" # Interfaccia HTTPS sicura
+      - "9001:9001" # Esempio per protocolli di comunicazione aggiuntivi
+      - "5353:5353/udp" # Porta per mDNS/Discovery (molto importante!)
+    environment:
+      - TZ=Europe/Rome
+    volumes:
+      - openhab_conf:/conf
+      - openhab_cache:/cache
+      - openhab_userdata:/userland
+    depends_on:
+      - mqtt
 volumes:
   node_red_data:
   influxdb_data:
   influxdb_config:
+  openhab_conf:      # Volume per le configurazioni di OpenHAB
+  openhab_cache:     # Volume per la cache di OpenHAB
+  openhab_userdata:  # Volume per i dati utente di OpenHAB
