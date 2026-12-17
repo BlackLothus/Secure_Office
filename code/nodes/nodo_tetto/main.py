@@ -22,7 +22,7 @@ MQTT_TOPIC_DATA = "iot37/corso/controllo_dht"
 MQTT_TOPIC_COMMAND = "iot37/corso/comando"
 
 # FIX: timeout alzato a 15 secondi (5s erano pochi per la connessione Wi-Fi)
-wdt = WDT(timeout=15000)
+wdt = WDT(timeout=(24 * 3600 * 1000))
 
 # Variabile globale per gestire lo stop tramite callback
 stop_requested = False
